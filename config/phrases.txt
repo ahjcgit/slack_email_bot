@@ -1,0 +1,5 @@
+# One phrase per line. Case-insensitive matching.
+# Example phrases:
+urgent billing issue
+production outage
+customer escalation

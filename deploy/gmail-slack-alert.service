@@ -1,0 +1,20 @@
+[Unit]
+Description=Gmail phrase monitor to Slack alerts
+After=network.target
+
+[Service]
+Type=simple
+User=alertbot
+WorkingDirectory=/opt/gmail-slack-alert
+EnvironmentFile=/opt/gmail-slack-alert/.env
+ExecStart=/usr/bin/python3 -m app.main
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/gmail-slack-alert/data
+
+[Install]
+WantedBy=multi-user.target
